@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт пациентов</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="login-container" id="login-container">
+        <h2>Вход в систему</h2>
+        <form id="login-form">
+            <input type="text" id="username" placeholder="Логин" required>
+            <input type="password" id="password" placeholder="Пароль" required>
+            <button type="submit">Войти</button>
+        </form>
+    </div>
+
+    <div class="container hidden" id="main-container">
+        <div class="menu-bar">
+            <div class="menu-btn" id="file-menu-btn">Файл
+                <div class="dropdown" id="file-dropdown">
+                    <div class="dropdown-item" id="new-file">Создать файл</div>
+                    <div class="dropdown-item" id="open-file">Открыть файл</div>
+                    <div class="dropdown-item" id="save-file">Сохранить</div>
+                    <div class="dropdown-item" id="save-as-file">Сохранить как</div>
+                </div>
+            </div>
+            <div class="menu-btn" id="edit-menu-btn">Правка
+                <div class="dropdown" id="edit-dropdown">
+                    <div class="dropdown-item" id="undo">Отменить (Ctrl+Z)</div>
+                    <div class="dropdown-item" id="redo">Повторить (Ctrl+Y)</div>
+                </div>
+            </div>
+        </div>
+        <button class="logout-btn" id="logout-btn">Выход</button>
+        <h2>Национальный хирургический центр им. М.М. Мамакеева, Министерство здравоохранения КР</h2>
+        <h1>Учёт пациентов, выбывших из стационара</h1>
+        <form id="patient-form">
+            <input type="text" id="name" placeholder="ФИО пациента" required>
+            <input type="date" id="admission-date" required>
+            <input type="date" id="discharge-date" required>
+            <input type="text" id="diagnosis" placeholder="Диагноз" required>
+            <input type="text" id="doctor-name" placeholder="ФИО лечащего врача" required>
+            <textarea id="medications" placeholder="Назначенные лекарства" required></textarea>
+            <input type="text" id="room-number" placeholder="Номер палаты" required>
+            <button type="submit">Добавить пациента</button>
+        </form>
+        <input type="text" id="search" placeholder="Поиск по имени">
+        <table>
+            <thead>
+                <tr>
+                    <th>ФИО</th>
+                    <th>Дата поступления</th>
+                    <th>Дата выписки</th>
+                    <th>Диагноз</th>
+                    <th>Лечащий врач</th>
+                    <th>Лекарства</th>
+                    <th>Палата</th>
+                </tr>
+            </thead>
+            <tbody id="patient-table-body">
+            </tbody>
+        </table>
+        <button class="report-btn" id="generate-report">Сформировать отчёт</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
